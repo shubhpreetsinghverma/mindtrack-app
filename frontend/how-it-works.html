@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How it Works — MindTrack</title>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<meta name="description" content="See how MindTrack's two independent machine learning pipelines work, with real performance numbers.">
+<link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<nav class="navbar navbar-light">
+    <a href="index.html" class="nav-logo">MindTrack</a>
+    <div class="nav-links">
+        <a href="about.html">About</a>
+        <a href="how-it-works.html" class="active">How it Works</a>
+        <a href="faq.html">FAQ</a>
+        <a href="resources.html">Resources</a>
+    </div>
+</nav>
+
+<header class="page-header">
+    <p class="section-eyebrow">Under the hood</p>
+    <h1 class="page-title">How MindTrack works.</h1>
+    <p class="page-lede">Two independent pipelines, trained on real published research data, evaluated the way a mental-health tool should be — not just by accuracy.</p>
+</header>
+
+<section class="prose-section">
+    <h2 class="prose-heading">Architecture</h2>
+    <p class="prose-text">
+        MindTrack runs two machine learning pipelines side by side, deliberately kept separate rather
+        than merged into one model. The datasets behind them come from unrelated populations with no
+        shared individuals, so fusing their features would create false correlations rather than genuine
+        signal. Each pipeline is trained, evaluated, and improved independently.
+    </p>
+
+    <div class="arch-diagram">
+        <div class="arch-box arch-input">Text Input</div>
+        <div class="arch-arrow">↓</div>
+        <div class="arch-box">TF-IDF Vectorization</div>
+        <div class="arch-arrow">↓</div>
+        <div class="arch-box arch-model">Stacked Ensemble</div>
+        <div class="arch-arrow">↓</div>
+        <div class="arch-box arch-output">Depressed / Not Depressed + LIME explanation</div>
+    </div>
+
+    <div class="arch-diagram">
+        <div class="arch-box arch-input">Survey Input</div>
+        <div class="arch-arrow">↓</div>
+        <div class="arch-box">Cleaning &amp; Encoding</div>
+        <div class="arch-arrow">↓</div>
+        <div class="arch-box arch-model">Support Vector Machine</div>
+        <div class="arch-arrow">↓</div>
+        <div class="arch-box arch-output">Low / Moderate / High Risk</div>
+    </div>
+
+    <h2 class="prose-heading">Model performance</h2>
+    <p class="prose-text">
+        Four classical machine learning models were trained and compared for each pipeline, evaluated
+        using stratified 5-fold cross-validation rather than a single train-test split, to get a reliable
+        picture of performance rather than a lucky or unlucky one-time result.
+    </p>
+
+    <div class="stat-grid">
+        <div class="stat-card"><div class="stat-value">76.8%</div><div class="stat-label">Text: Accuracy</div></div>
+        <div class="stat-card"><div class="stat-value">0.752</div><div class="stat-label">Text: Macro F1</div></div>
+        <div class="stat-card"><div class="stat-value">45.3%</div><div class="stat-label">Survey: Accuracy</div></div>
+        <div class="stat-card"><div class="stat-value">0.408</div><div class="stat-label">Survey: Macro F1</div></div>
+    </div>
+
+    <p class="prose-text">
+        Raw accuracy alone was misleading in testing: the survey-pipeline model with the highest accuracy
+        (53.7%) recalled zero High-risk cases, while the deployed model (SVM, 45.3% accuracy) correctly
+        identified 39% of them. For a screening tool, that trade-off was the right one to make — see the
+        <a href="wellbeing-pipeline.html">Wellbeing Pipeline page</a> for the full explanation.
+    </p>
+
+    <h2 class="prose-heading">The datasets</h2>
+    <div class="dataset-grid">
+        <div class="dataset-card">
+            <h3>Social Media &amp; Mental Health</h3>
+            <p class="dataset-source">University of Maryland, BSOS Data Repository</p>
+            <p class="prose-text">579 university student records across 48 U.S. states, including validated PHQ-9 and GAD-7 clinical instruments, health service usage, and demographics. Used to train the Wellbeing Pipeline.</p>
+        </div>
+        <div class="dataset-card">
+            <h3>PHQ-9 NLP Dataset Collection</h3>
+            <p class="dataset-source">Mendeley Data</p>
+            <p class="prose-text">2,841 short social-media-style sentences annotated with PHQ-9 symptom categories and depression labels, originally in Bengali and machine-translated to English for this project. Used to train the Language Pipeline.</p>
+        </div>
+    </div>
+</section>
+
+<footer class="site-footer">
+    <div class="footer-left">
+        <span class="footer-brand">© 2026 MindTrack</span>
+        <p>A dual-pipeline depression risk screening tool</p>
+    </div>
+    <div class="footer-right">
+        <span class="footer-label">Developed by</span>
+        <div class="footer-names">
+            <span>Shubhpreet Singh Verma</span>
+            <span>Anvi Jain</span>
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>

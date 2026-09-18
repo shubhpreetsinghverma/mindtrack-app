@@ -1,0 +1,27 @@
+=== Cross-validation results (text pipeline) ===
+
+--- Logistic Regression ---
+accuracy: 0.746 ± 0.023
+precision_macro: 0.740 ± 0.023
+recall_macro: 0.748 ± 0.024
+f1_macro: 0.741 ± 0.023
+
+--- SVM ---
+accuracy: 0.753 ± 0.016
+precision_macro: 0.746 ± 0.018
+recall_macro: 0.748 ± 0.018
+f1_macro: 0.745 ± 0.016
+
+--- Random Forest ---
+accuracy: 0.762 ± 0.026
+precision_macro: 0.757 ± 0.027
+recall_macro: 0.764 ± 0.028
+f1_macro: 0.757 ± 0.027
+
+--- Stacked Ensemble ---
+accuracy: 0.768 ± 0.018
+precision_macro: 0.764 ± 0.020
+recall_macro: 0.748 ± 0.022
+f1_macro: 0.752 ± 0.021
+
+Saved models/text_model.pkl

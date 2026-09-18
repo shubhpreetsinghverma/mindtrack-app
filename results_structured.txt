@@ -1,0 +1,27 @@
+=== Cross-validation results (structured pipeline) ===
+
+--- Logistic Regression ---
+accuracy: 0.411 ± 0.018
+precision_macro: 0.372 ± 0.027
+recall_macro: 0.368 ± 0.025
+f1_macro: 0.363 ± 0.024
+
+--- SVM ---
+accuracy: 0.453 ± 0.036
+precision_macro: 0.411 ± 0.030
+recall_macro: 0.419 ± 0.028
+f1_macro: 0.408 ± 0.031
+
+--- Random Forest ---
+accuracy: 0.468 ± 0.017
+precision_macro: 0.374 ± 0.021
+recall_macro: 0.371 ± 0.017
+f1_macro: 0.370 ± 0.018
+
+--- Stacked Ensemble ---
+accuracy: 0.537 ± 0.013
+precision_macro: 0.203 ± 0.043
+recall_macro: 0.329 ± 0.005
+f1_macro: 0.237 ± 0.005
+
+Saved models/structured_model.pkl and models/structured_feature_names.pkl

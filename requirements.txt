@@ -1,0 +1,11 @@
+gradio
+scikit-learn
+pandas
+numpy
+nltk
+lime
+joblib
+matplotlib
+fastapi
+uvicorn
+seaborn
